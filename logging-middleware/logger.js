@@ -1,5 +1,9 @@
+import dotenv from "dotenv";
+dotenv.config();
+const url="http://4.224.186.213/evaluation-service/logs";
 export async function log(stack,level,_package,message){
-    const url="http://4.224.186.213/evaluation-service/logs";
+    
+    const ACCESS_TOKEN=process.env.ACCESS_TOKEN;
 
     const payload={
         stack:stack,
@@ -10,11 +14,12 @@ export async function log(stack,level,_package,message){
 
     try{
         const response= await fetch(url,{
-            method:'POST',
+            method:"POST",
             headers:{
-                'content-type':'application/json'
+                'content-Type':'application/json',
+                "Authorization": `Bearer ${process.env.ACCESS_TOKEN}`
             },
-            body:JSON.stringify(payload)
+            body:JSON.stringify(payload),
         });
         if(!response.ok){
             console.log("error in response");

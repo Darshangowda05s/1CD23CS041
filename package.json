@@ -20,6 +20,7 @@
   },
   "homepage": "https://github.com/affordmedtest/Campus-Evaluation-BE#readme",
   "dependencies": {
+    "dotenv": "^17.4.2",
     "express": "^5.2.1"
   }
 }
